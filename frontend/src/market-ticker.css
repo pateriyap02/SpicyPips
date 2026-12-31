@@ -1,0 +1,172 @@
+.market-ticker {
+  --ticker-gain-color: #55d17a;
+  --ticker-loss-color: #ff5a5f;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  background: #000;
+  color: #fff;
+  font-size: 11px;
+}
+
+.market-ticker-heading {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  min-width: 118px;
+  padding-right: 12px;
+  border-right: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.7px;
+  white-space: nowrap;
+}
+
+.market-ticker-live-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.market-ticker-live .market-ticker-live-dot { background: #43d17b; }
+.market-ticker-stale .market-ticker-live-dot { background: #ff6b8b; }
+
+.market-ticker-viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.market-ticker-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+}
+
+.market-ticker.has-quotes .market-ticker-track { animation: market-ticker-scroll 48s linear infinite; }
+.market-ticker-viewport:hover .market-ticker-track,
+.market-ticker-viewport:focus-within .market-ticker-track,
+.market-ticker-viewport.is-paused .market-ticker-track { animation-play-state: paused; }
+
+.market-ticker-content {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-right: 24px;
+  white-space: nowrap;
+}
+
+.market-ticker-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.market-ticker-group + .market-ticker-group {
+  padding-left: 13px;
+  border-left: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.market-ticker-group-label {
+  color: #fff;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.8px;
+}
+
+.market-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+}
+
+.market-ticker-item.is-index { color: #fff; }
+.market-ticker-symbol { font-weight: 550; }
+
+.market-ticker .market-ticker-item strong {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+}
+
+.market-ticker .market-ticker-change {
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.market-ticker .market-ticker-change.positive { color: var(--ticker-gain-color); }
+.market-ticker .market-ticker-change.negative { color: var(--ticker-loss-color); }
+.market-ticker .market-ticker-change.is-unavailable { color: #fff; }
+.market-ticker-empty { color: #fff; font-size: 11px; }
+
+.market-ticker-updated {
+  flex: 0 0 auto;
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.market-ticker .market-ticker-pause {
+  flex: 0 0 auto;
+  min-height: 26px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.market-ticker .market-ticker-pause:hover { border-color: #fff; background: #222; color: #fff; }
+.market-ticker .market-ticker-pause:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.market-ticker-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes market-ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .market-ticker-track { animation: none; }
+  .market-ticker-viewport { overflow-x: auto; scrollbar-width: thin; }
+  .market-ticker-copy { display: none; }
+}
+
+@media (max-width: 720px) {
+  .market-ticker { gap: 8px; padding: 0 12px; min-height: 40px; }
+  .market-ticker-heading { min-width: 0; gap: 6px; padding-right: 8px; }
+  .market-ticker-state { max-width: 72px; white-space: normal; line-height: 1.1; }
+  .market-ticker-content { gap: 16px; }
+  .market-ticker-group { gap: 9px; }
+  .market-ticker-group + .market-ticker-group { padding-left: 9px; }
+  .market-ticker-updated { display: none; }
+  .market-ticker .market-ticker-pause { min-height: 32px; padding: 0 8px; }
+}

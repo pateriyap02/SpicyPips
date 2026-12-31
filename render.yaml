@@ -1,0 +1,38 @@
+# Apply only after reviewing the paid service/disk in your Render account.
+# Supply secret values in Render only; never commit them to the repository.
+services:
+  - type: web
+    name: spicy-pips-api
+    runtime: python
+    region: singapore
+    # Supported legacy ID for 0.5c-512mb. Proposed sizing, not load-tested.
+    plan: starter
+    numInstances: 1
+    buildCommand: python -m pip install -r backend/requirements.txt
+    startCommand: python deploy/render_start.py
+    healthCheckPath: /api/health
+    disk:
+      name: spicy-pips-data
+      mountPath: /var/data
+      # Initial capacity only. Monitor report/history growth and disk usage.
+      sizeGB: 5
+    envVars:
+      - key: MYALGO_DATA_DIR
+        value: /var/data
+      - key: MYALGO_ALLOW_LOCAL_SETUP
+        value: "0"
+      - key: MYALGO_USER_AUTH
+        value: supabase
+      - key: MYALGO_GOOGLE_LOGIN
+        value: "1"
+      # Set this to the frontend origin, including https:// and no trailing path.
+      - key: PUBLIC_APP_URL
+        sync: false
+      - key: MYALGO_ADMIN_KITE_API_KEY
+        sync: false
+      - key: MYALGO_ADMIN_KITE_API_SECRET
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false

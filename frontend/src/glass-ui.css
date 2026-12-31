@@ -1,0 +1,786 @@
+/* Shared translucent surfaces and reference video backdrop. */
+.terminal-shell {
+  background:
+    radial-gradient(ellipse at 86% 8%, rgba(135, 171, 220, .18), transparent 38%),
+    radial-gradient(ellipse at 20% 78%, rgba(195, 210, 233, .26), transparent 42%),
+    linear-gradient(145deg, #e9eef6, #f7f9fc 54%, #e9eff7);
+}
+
+.terminal-sidebar,
+.terminal-topbar {
+  background: rgba(255, 255, 255, .78);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+.terminal-sidebar {
+  box-shadow: 5px 0 22px rgba(47, 66, 96, .055), inset -1px 0 rgba(255, 255, 255, .9);
+}
+
+.terminal-topbar {
+  box-shadow: 0 4px 18px rgba(47, 66, 96, .045), inset 0 1px rgba(255, 255, 255, .9);
+}
+
+.terminal-stats article,
+.stock-table-panel,
+.criteria-panel,
+.history-panel,
+.strategy-guide,
+.stock-dialog {
+  background: linear-gradient(145deg, rgba(255, 255, 255, .88), rgba(248, 250, 253, .72));
+  border-color: rgba(255, 255, 255, .92);
+  box-shadow:
+    0 12px 28px rgba(46, 63, 90, .075),
+    0 2px 5px rgba(46, 63, 90, .045),
+    inset 0 1px rgba(255, 255, 255, .96),
+    inset 0 -1px rgba(173, 189, 211, .16);
+  backdrop-filter: blur(16px) saturate(125%);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+}
+
+.history-panel,
+.history-metrics article,
+.historical-trade-chart {
+  background: linear-gradient(145deg, rgba(255, 255, 255, .88), rgba(248, 250, 253, .72));
+  border-color: rgba(222, 230, 241, .9);
+  box-shadow: 0 10px 24px rgba(46, 63, 90, .06), inset 0 1px rgba(255, 255, 255, .96);
+  backdrop-filter: blur(16px) saturate(125%);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+}
+
+.terminal-sidebar nav button,
+.sidebar-theme-toggle,
+.sidebar-signout,
+.t-button,
+.table-pagination button,
+.history-tabs button,
+.history-period label {
+  transition: transform .14s ease, box-shadow .14s ease, background-color .14s ease, border-color .14s ease;
+}
+
+.terminal-sidebar nav button:not(.active):hover,
+.sidebar-theme-toggle:hover,
+.sidebar-signout:hover,
+.t-button:not(:disabled):hover,
+.table-pagination button:hover:enabled {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 9px rgba(40, 61, 94, .12), inset 0 1px rgba(255, 255, 255, .85);
+}
+
+.terminal-sidebar nav button.active,
+.history-period label.selected,
+.history-tabs button[aria-pressed="true"] {
+  box-shadow: inset 0 2px 4px rgba(42, 64, 99, .12), inset 0 1px rgba(255, 255, 255, .72);
+}
+
+.terminal-sidebar nav button:active,
+.sidebar-theme-toggle:active,
+.sidebar-signout:active,
+.t-button:not(:disabled):active,
+.table-pagination button:active:enabled {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 5px rgba(34, 52, 81, .16);
+}
+
+.t-button:not(.t-primary),
+.sidebar-theme-toggle,
+.sidebar-signout,
+.table-pagination button {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .96), rgba(239, 243, 249, .9));
+  border-color: #d7e0ed;
+  box-shadow: 0 2px 3px rgba(45, 63, 91, .08), inset 0 1px rgba(255, 255, 255, .95);
+}
+
+.t-button.t-primary,
+.primary-button {
+  background: linear-gradient(180deg, #4b83ed, #2865d7);
+  border-color: #245cc4;
+  box-shadow: 0 3px 0 #1e4fae, 0 6px 12px rgba(39, 93, 190, .2), inset 0 1px rgba(255, 255, 255, .35);
+}
+
+.t-button.t-primary:hover:enabled,
+.primary-button:hover:enabled {
+  background: linear-gradient(180deg, #5b8df1, #326fdf);
+}
+
+.t-button.t-primary:active:not(:disabled),
+.primary-button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #1e4fae, inset 0 1px rgba(255, 255, 255, .25);
+}
+
+.terminal-shell .t-button.t-primary {
+  background: linear-gradient(180deg, #97d3c7, #70b9af);
+  border-color: #69aaa1;
+  color: #10201f;
+  box-shadow: 0 3px 0 #477f7a, 0 6px 13px rgba(48, 124, 117, .18), inset 0 1px rgba(255, 255, 255, .42);
+}
+
+.terminal-shell .t-button.t-primary:hover:enabled {
+  background: linear-gradient(180deg, #a7ddd3, #80c7bc);
+}
+
+.terminal-shell .terminal-title-row h1 .heading-dot,
+.terminal-shell .t-eyebrow {
+  color: #397e78;
+}
+
+.terminal-shell[data-theme="dark"] .terminal-title-row h1 .heading-dot,
+.terminal-shell[data-theme="dark"] .t-eyebrow {
+  color: #92cfc4;
+}
+
+.terminal-shell[data-theme="light"] .terminal-sidebar nav button.active {
+  background: rgba(134, 197, 192, .2);
+  color: #245f5a;
+}
+
+.terminal-shell[data-theme="dark"] .terminal-sidebar nav button.active {
+  background: rgba(134, 197, 192, .16);
+  color: #d7f0e9;
+}
+
+.table-search input,
+.terminal-shell select,
+.history-workspace input:not([type="checkbox"]):not([type="radio"]),
+.history-workspace select,
+.field-group input {
+  box-shadow: inset 0 2px 4px rgba(45, 63, 91, .075), 0 1px rgba(255, 255, 255, .9);
+}
+
+.terminal-shell[data-theme="dark"] {
+  background:
+    radial-gradient(ellipse at 86% 8%, rgba(72, 113, 170, .18), transparent 39%),
+    radial-gradient(ellipse at 18% 80%, rgba(35, 58, 86, .24), transparent 42%),
+    linear-gradient(145deg, #101822, #151e29 56%, #101821);
+}
+
+.terminal-shell[data-theme="dark"] .terminal-sidebar,
+.terminal-shell[data-theme="dark"] .terminal-topbar {
+  background: rgba(20, 30, 43, .84);
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  box-shadow: 5px 0 22px rgba(0, 0, 0, .16), inset -1px 0 rgba(255, 255, 255, .035);
+}
+
+.terminal-shell[data-theme="dark"] .terminal-stats article,
+.terminal-shell[data-theme="dark"] .stock-table-panel,
+.terminal-shell[data-theme="dark"] .criteria-panel,
+.terminal-shell[data-theme="dark"] .history-panel,
+.terminal-shell[data-theme="dark"] .strategy-guide,
+.terminal-shell[data-theme="dark"] .stock-dialog,
+.terminal-shell[data-theme="dark"] .history-metrics article,
+.terminal-shell[data-theme="dark"] .historical-trade-chart {
+  background: linear-gradient(145deg, rgba(29, 43, 59, .94), rgba(22, 33, 47, .9));
+  border-color: rgba(91, 113, 140, .42);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .2), inset 0 1px rgba(255, 255, 255, .055), inset 0 -1px rgba(0, 0, 0, .18);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+}
+
+.terminal-shell[data-theme="dark"] .t-button:not(.t-primary),
+.terminal-shell[data-theme="dark"] .sidebar-theme-toggle,
+.terminal-shell[data-theme="dark"] .sidebar-signout,
+.terminal-shell[data-theme="dark"] .table-pagination button {
+  background: linear-gradient(180deg, #29394d, #202e40);
+  border-color: #42566f;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .2), inset 0 1px rgba(255, 255, 255, .08);
+}
+
+.terminal-shell[data-theme="dark"] .terminal-sidebar nav button.active,
+.terminal-shell[data-theme="dark"] .history-period label.selected,
+.terminal-shell[data-theme="dark"] .history-tabs button[aria-pressed="true"] {
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, .24), inset 0 1px rgba(255, 255, 255, .045);
+}
+
+.terminal-shell[data-theme="dark"] .terminal-stats article>strong,
+.terminal-shell[data-theme="dark"] .terminal-title-row h1,
+.terminal-shell[data-theme="dark"] .panel-heading h2,
+.terminal-shell[data-theme="dark"] .history-panel h2,
+.terminal-shell[data-theme="dark"] .history-report-heading h2,
+.terminal-shell[data-theme="dark"] .strategy-guide h3 {
+  color: #f0f5fc;
+}
+
+.terminal-shell[data-theme="dark"] .stocks-table tbody tr:hover {
+  background: rgba(67, 91, 120, .2);
+}
+
+.app-shell {
+  background:
+    radial-gradient(ellipse at 77% 24%, rgba(183, 203, 233, .48), transparent 43%),
+    radial-gradient(ellipse at 18% 83%, rgba(222, 230, 242, .7), transparent 44%),
+    linear-gradient(145deg, #edf1f7, #f8fafc 52%, #e9eef6);
+}
+
+.login-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, .88), rgba(246, 249, 253, .77));
+  border-color: rgba(255, 255, 255, .95);
+  box-shadow: 0 20px 50px rgba(39, 56, 82, .1), 0 3px 8px rgba(39, 56, 82, .055), inset 0 1px rgba(255, 255, 255, .96);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+}
+
+.field-group input {
+  background: rgba(255, 255, 255, .86);
+}
+
+/* Keep secondary copy readable over the light, translucent surfaces. */
+.terminal-shell[data-theme="light"] {
+  color: #202d40;
+}
+
+.terminal-shell[data-theme="light"] .terminal-title-row p,
+.terminal-shell[data-theme="light"] .panel-heading p,
+.terminal-shell[data-theme="light"] .terminal-stats article>span,
+.terminal-shell[data-theme="light"] .terminal-stats p,
+.terminal-shell[data-theme="light"] .data-freshness,
+.terminal-shell[data-theme="light"] .table-filters label,
+.terminal-shell[data-theme="light"] .terminal-footer,
+.terminal-shell[data-theme="light"] .price-source,
+.terminal-shell[data-theme="light"] .stock-name-button small,
+.terminal-shell[data-theme="light"] .history-workspace .history-title p,
+.terminal-shell[data-theme="light"] .history-workspace .history-form-heading p,
+.terminal-shell[data-theme="light"] .history-workspace .history-panel-heading p,
+.terminal-shell[data-theme="light"] .history-workspace .history-caption,
+.terminal-shell[data-theme="light"] .history-workspace .history-form-note,
+.terminal-shell[data-theme="light"] .history-workspace .history-table small,
+.terminal-shell[data-theme="light"] .history-workspace .history-assumptions p,
+.terminal-shell[data-theme="light"] .history-workspace .history-assumptions summary,
+.terminal-shell[data-theme="light"] .history-workspace .history-table th,
+.terminal-shell[data-theme="light"] .history-workspace .history-table td {
+  color: #3c4a5f;
+}
+
+.terminal-shell[data-theme="light"] .t-eyebrow,
+.terminal-shell[data-theme="light"] .terminal-tag,
+.terminal-shell[data-theme="light"] .sidebar-caption,
+.terminal-shell[data-theme="light"] .sidebar-account span,
+.terminal-shell[data-theme="light"] .terminal-topbar>div:first-child,
+.terminal-shell[data-theme="light"] .terminal-topbar strong,
+.terminal-shell[data-theme="light"] .history-workspace .history-form label,
+.terminal-shell[data-theme="light"] .history-workspace .history-period legend,
+.terminal-shell[data-theme="light"] .history-workspace .history-strategy-switches legend,
+.terminal-shell[data-theme="light"] .history-workspace .history-strategy-switches label,
+.terminal-shell[data-theme="light"] .history-workspace .history-metrics article>span,
+.terminal-shell[data-theme="light"] .history-workspace .history-metrics p,
+.terminal-shell[data-theme="light"] .history-workspace .history-secondary-metrics dt,
+.terminal-shell[data-theme="light"] .history-workspace .history-secondary-metrics dd {
+  color: #344258;
+}
+
+.terminal-shell[data-theme="light"] .stocks-table th,
+.terminal-shell[data-theme="light"] .stocks-table td,
+.terminal-shell[data-theme="light"] .history-workspace .history-table {
+  color: #2f3f54;
+}
+
+.app-shell {
+  color: #202d40;
+}
+
+.app-shell .breadcrumb,
+.app-shell .local-badge,
+.app-shell .intro-copy,
+.app-shell .steps p,
+.app-shell .privacy-note,
+.app-shell .card-description,
+.app-shell .field-help,
+.app-shell .login-divider,
+.app-shell .account-switch-copy,
+.app-shell .gate-explanation p {
+  color: #3e4c60;
+}
+
+.app-shell .field-group label,
+.app-shell .gate-explanation strong {
+  color: #2e3b4f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-sidebar nav button,
+  .sidebar-theme-toggle,
+  .sidebar-signout,
+  .t-button,
+  .table-pagination button,
+  .history-tabs button,
+  .history-period label {
+    transition: none;
+  }
+}
+
+@media (max-width: 780px) {
+  .terminal-sidebar,
+  .terminal-topbar,
+  .terminal-stats article,
+  .stock-table-panel,
+  .criteria-panel,
+  .history-panel,
+  .strategy-guide,
+  .stock-dialog,
+  .login-card {
+    backdrop-filter: blur(10px) saturate(120%);
+    -webkit-backdrop-filter: blur(10px) saturate(120%);
+  }
+}
+
+/* Reuse the supplied reference's looping video as a quiet site-wide backdrop. */
+.site-background {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #141a1f;
+}
+
+.site-background video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.site-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(8, 13, 17, .42), rgba(9, 13, 17, .68));
+}
+
+.terminal-shell,
+.app-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.terminal-shell {
+  background: rgba(239, 244, 250, .78);
+}
+
+.terminal-shell[data-theme="dark"] {
+  background: rgba(11, 16, 21, .5);
+}
+
+.app-shell {
+  background: linear-gradient(145deg, rgba(9, 14, 18, .48), rgba(9, 14, 18, .7));
+  color: #e8eef2;
+}
+
+.app-shell .topbar {
+  background: rgba(20, 27, 33, .6);
+  border-color: rgba(255, 255, 255, .14);
+  backdrop-filter: blur(16px) saturate(125%);
+  -webkit-backdrop-filter: blur(16px) saturate(125%);
+}
+
+.app-shell .breadcrumb,
+.app-shell .local-badge,
+.app-shell .intro-copy,
+.app-shell .steps p,
+.app-shell .privacy-note,
+.app-shell .card-description,
+.app-shell .field-help,
+.app-shell .login-divider,
+.app-shell .account-switch-copy,
+.app-shell .gate-explanation p {
+  color: #c4d0d8;
+}
+
+.app-shell .steps strong,
+.app-shell .gate-explanation strong,
+.app-shell h1,
+.app-shell h2,
+.app-shell h3 {
+  color: #f0f4f6;
+}
+
+.app-shell .login-card {
+  background: linear-gradient(145deg, rgba(27, 35, 42, .86), rgba(20, 27, 33, .78));
+  border-color: rgba(255, 255, 255, .16);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .11), 0 18px 42px rgba(0, 0, 0, .3);
+  color: #e4eaee;
+}
+
+.app-shell .field-group label,
+.app-shell .card-footer,
+.app-shell .session-detail span,
+.app-shell .connected-copy,
+.app-shell .automatic-login-note {
+  color: #bdc9d1;
+}
+
+.app-shell .field-group input {
+  background: rgba(8, 12, 16, .58);
+  border-color: rgba(255, 255, 255, .17);
+  color: #f0f4f6;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, .22), 0 1px rgba(255, 255, 255, .04);
+}
+
+.app-shell .field-group input::placeholder {
+  color: #9aaab5;
+}
+
+.app-shell .primary-button {
+  background: linear-gradient(180deg, #9bd8cb, #73bdb2);
+  border-color: #70b3a9;
+  color: #10201f;
+  box-shadow: 0 3px 0 #477f7a, 0 7px 16px rgba(70, 155, 146, .2), inset 0 1px rgba(255, 255, 255, .45);
+}
+
+.app-shell .primary-button:hover:enabled {
+  background: linear-gradient(180deg, #ace1d6, #83c8bd);
+}
+
+.app-shell .connection-badge,
+.app-shell .step-number,
+.app-shell .owner-lock,
+.app-shell .kite-mark {
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(255, 255, 255, .15);
+  color: #d5e0e6;
+}
+
+.app-shell .card-footer,
+.app-shell .privacy-note {
+  border-color: rgba(255, 255, 255, .16);
+}
+
+.app-shell .page-footer {
+  color: #c4d0d8;
+}
+
+/* Lighter glass treatment for the light theme; the milky veil protects text contrast. */
+.terminal-shell[data-theme="light"] {
+  background: transparent;
+}
+
+.terminal-shell[data-theme="light"]::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: transparent;
+}
+
+.site-background:has(+ .terminal-shell[data-theme="light"])::after {
+  background: transparent;
+}
+
+.site-background:has(+ .terminal-shell[data-theme="light"]) video {
+  filter: none;
+}
+
+.terminal-shell[data-theme="light"] .terminal-title-row>div:first-child,
+.terminal-shell[data-theme="light"] .terminal-title-row>div:first-child h1,
+.terminal-shell[data-theme="light"] .terminal-title-row>div:first-child p,
+.terminal-shell[data-theme="light"] .terminal-title-row>div:first-child .t-eyebrow,
+.terminal-shell[data-theme="light"] .terminal-title-row>div:first-child .heading-dot,
+.terminal-shell[data-theme="light"] .data-freshness,
+.terminal-shell[data-theme="light"] .freshness-separator,
+.terminal-shell[data-theme="light"] .terminal-footer,
+.terminal-shell[data-theme="light"] .mobile-scroll-hint {
+  color: #fff;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, .78);
+}
+
+.terminal-shell[data-theme="light"] .terminal-sidebar,
+.terminal-shell[data-theme="light"] .terminal-topbar {
+  background: rgba(250, 252, 255, .62);
+}
+
+.terminal-shell[data-theme="light"] .terminal-stats article,
+.terminal-shell[data-theme="light"] .stock-table-panel,
+.terminal-shell[data-theme="light"] .criteria-panel,
+.terminal-shell[data-theme="light"] .history-panel,
+.terminal-shell[data-theme="light"] .strategy-guide,
+.terminal-shell[data-theme="light"] .stock-dialog,
+.terminal-shell[data-theme="light"] .history-metrics article,
+.terminal-shell[data-theme="light"] .historical-trade-chart {
+  background: linear-gradient(145deg, rgba(255, 255, 255, .7), rgba(249, 251, 254, .58));
+  border-color: rgba(255, 255, 255, .76);
+  box-shadow: 0 12px 28px rgba(46, 63, 90, .07), 0 2px 5px rgba(46, 63, 90, .035), inset 0 1px rgba(255, 255, 255, .88), inset 0 -1px rgba(173, 189, 211, .11);
+}
+
+.terminal-shell[data-theme="light"] .t-button:not(.t-primary),
+.terminal-shell[data-theme="light"] .sidebar-theme-toggle,
+.terminal-shell[data-theme="light"] .sidebar-signout,
+.terminal-shell[data-theme="light"] .table-pagination button {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .84), rgba(237, 243, 250, .68));
+}
+
+.terminal-shell[data-theme="light"] .table-search input,
+.terminal-shell[data-theme="light"] select,
+.terminal-shell[data-theme="light"] .history-workspace input:not([type="checkbox"]):not([type="radio"]) {
+  background: rgba(255, 255, 255, .52);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-background video {
+    display: none;
+  }
+}
+
+/* Keep the glass treatment, with flat controls and quiet panel edges. */
+.terminal-sidebar nav button,
+.sidebar-theme-toggle,
+.sidebar-signout,
+.t-button,
+.table-pagination button,
+.history-tabs button,
+.history-period label {
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+  box-shadow: none;
+}
+
+.terminal-sidebar nav button:not(.active):hover,
+.sidebar-theme-toggle:hover,
+.sidebar-signout:hover,
+.t-button:not(:disabled):hover,
+.table-pagination button:hover:enabled,
+.terminal-sidebar nav button:active,
+.sidebar-theme-toggle:active,
+.sidebar-signout:active,
+.t-button:not(:disabled):active,
+.table-pagination button:active:enabled,
+.terminal-sidebar nav button.active,
+.history-period label.selected,
+.history-tabs button[aria-pressed="true"],
+.t-button.t-primary:active:not(:disabled),
+.primary-button:active:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}
+
+.t-button:not(.t-primary),
+.sidebar-theme-toggle,
+.sidebar-signout,
+.table-pagination button {
+  background: rgba(255, 255, 255, .68);
+  box-shadow: none;
+}
+
+.t-button.t-primary,
+.terminal-shell .t-button.t-primary,
+.primary-button,
+.app-shell .primary-button {
+  background: #79c3b8;
+  border-color: #69afa4;
+  color: #10201f;
+  box-shadow: none;
+}
+
+.t-button.t-primary:hover:enabled,
+.primary-button:hover:enabled,
+.terminal-shell .t-button.t-primary:hover:enabled,
+.app-shell .primary-button:hover:enabled {
+  background: #8bcfc4;
+}
+
+.table-search input,
+.terminal-shell select,
+.history-workspace input:not([type="checkbox"]):not([type="radio"]),
+.history-workspace select,
+.field-group input,
+.app-shell .field-group input {
+  box-shadow: none;
+}
+
+.terminal-sidebar,
+.terminal-topbar {
+  box-shadow: 0 5px 18px rgba(36, 54, 80, .045);
+}
+
+.terminal-stats article,
+.stock-table-panel,
+.criteria-panel,
+.history-panel,
+.strategy-guide,
+.stock-dialog,
+.history-metrics article,
+.historical-trade-chart {
+  box-shadow: 0 8px 22px rgba(46, 63, 90, .055);
+}
+
+.app-shell .login-card {
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .25);
+}
+
+.terminal-shell[data-theme="dark"] .terminal-sidebar,
+.terminal-shell[data-theme="dark"] .terminal-topbar {
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .14);
+}
+
+.terminal-shell[data-theme="dark"] .terminal-stats article,
+.terminal-shell[data-theme="dark"] .stock-table-panel,
+.terminal-shell[data-theme="dark"] .criteria-panel,
+.terminal-shell[data-theme="dark"] .history-panel,
+.terminal-shell[data-theme="dark"] .strategy-guide,
+.terminal-shell[data-theme="dark"] .stock-dialog,
+.terminal-shell[data-theme="dark"] .history-metrics article,
+.terminal-shell[data-theme="dark"] .historical-trade-chart {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .16);
+}
+
+.terminal-shell[data-theme="dark"] .t-button:not(.t-primary),
+.terminal-shell[data-theme="dark"] .sidebar-theme-toggle,
+.terminal-shell[data-theme="dark"] .sidebar-signout,
+.terminal-shell[data-theme="dark"] .table-pagination button {
+  background: rgba(38, 54, 73, .86);
+  box-shadow: none;
+}
+
+.terminal-shell[data-theme="light"] .terminal-stats article,
+.terminal-shell[data-theme="light"] .stock-table-panel,
+.terminal-shell[data-theme="light"] .criteria-panel,
+.terminal-shell[data-theme="light"] .history-panel,
+.terminal-shell[data-theme="light"] .strategy-guide,
+.terminal-shell[data-theme="light"] .stock-dialog,
+.terminal-shell[data-theme="light"] .history-metrics article,
+.terminal-shell[data-theme="light"] .historical-trade-chart {
+  background: rgba(255, 255, 255, .46);
+  border-color: rgba(255, 255, 255, .62);
+  box-shadow: 0 8px 20px rgba(46, 63, 90, .045);
+  backdrop-filter: blur(23px) saturate(145%);
+  -webkit-backdrop-filter: blur(23px) saturate(145%);
+}
+
+.terminal-shell[data-theme="light"] .terminal-sidebar,
+.terminal-shell[data-theme="light"] .terminal-topbar {
+  background: rgba(250, 252, 255, .4);
+  box-shadow: 0 5px 16px rgba(36, 54, 80, .035);
+  backdrop-filter: blur(23px) saturate(145%);
+  -webkit-backdrop-filter: blur(23px) saturate(145%);
+}
+
+.terminal-shell[data-theme="light"] .t-button:not(.t-primary),
+.terminal-shell[data-theme="light"] .sidebar-theme-toggle,
+.terminal-shell[data-theme="light"] .sidebar-signout,
+.terminal-shell[data-theme="light"] .table-pagination button {
+  background: rgba(255, 255, 255, .62);
+  box-shadow: none;
+}
+
+.terminal-shell[data-theme="light"] .stocks-table thead,
+.terminal-shell[data-theme="light"] .history-table thead,
+.terminal-shell[data-theme="light"] .history-secondary-metrics {
+  background: rgba(255, 255, 255, .3);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+/* White copy sits on dark-tinted glass; direct controls stay white. */
+.terminal-shell[data-theme="light"] .terminal-sidebar,
+.terminal-shell[data-theme="light"] .terminal-topbar,
+.terminal-shell[data-theme="light"] .terminal-stats article,
+.terminal-shell[data-theme="light"] .stock-table-panel,
+.terminal-shell[data-theme="light"] .criteria-panel,
+.terminal-shell[data-theme="light"] .history-panel,
+.terminal-shell[data-theme="light"] .strategy-guide,
+.terminal-shell[data-theme="light"] .stock-dialog,
+.terminal-shell[data-theme="light"] .history-metrics article,
+.terminal-shell[data-theme="light"] .historical-trade-chart {
+  background: rgba(20, 27, 33, .62);
+  border-color: rgba(255, 255, 255, .2);
+  backdrop-filter: blur(23px) saturate(145%);
+  -webkit-backdrop-filter: blur(23px) saturate(145%);
+}
+
+.terminal-shell[data-theme="light"] :is(.terminal-sidebar, .terminal-topbar, .terminal-stats article, .stock-table-panel, .criteria-panel, .history-panel, .strategy-guide, .stock-dialog, .history-metrics article, .historical-trade-chart) :not(input):not(select):not(button):not(option):not(svg):not(path) {
+  color: #f2f5f7 !important;
+}
+
+.terminal-shell[data-theme="light"] .terminal-sidebar nav button,
+.terminal-shell[data-theme="light"] .sidebar-connection-link,
+.terminal-shell[data-theme="light"] .sidebar-connection-settings,
+.terminal-shell[data-theme="light"] .history-text-button,
+.terminal-shell[data-theme="light"] .stock-name-button,
+.terminal-shell[data-theme="light"] .watch-button {
+  color: #f2f5f7;
+}
+
+.terminal-shell[data-theme="light"] .terminal-sidebar nav button.active {
+  background: rgba(134, 197, 192, .24);
+  color: #ffffff;
+}
+
+.terminal-shell[data-theme="light"] .terminal-sidebar nav button:hover {
+  background: rgba(255, 255, 255, .1);
+}
+
+.terminal-shell[data-theme="light"] .t-button:not(.t-primary),
+.terminal-shell[data-theme="light"] .sidebar-theme-toggle,
+.terminal-shell[data-theme="light"] .sidebar-signout,
+.terminal-shell[data-theme="light"] .table-pagination button,
+.terminal-shell[data-theme="light"] .history-tabs button,
+.terminal-shell[data-theme="light"] .history-period label {
+  background: #ffffff;
+  border-color: rgba(32, 49, 69, .18);
+  color: #2f4054;
+}
+
+.terminal-shell[data-theme="light"] .history-period>div,
+.terminal-shell[data-theme="light"] .history-tabs {
+  background: rgba(255, 255, 255, .88);
+}
+
+.terminal-shell[data-theme="light"] .history-period label.selected,
+.terminal-shell[data-theme="light"] .history-tabs button[aria-pressed="true"] {
+  background: #e6f2f0;
+  color: #225852;
+}
+
+.terminal-shell[data-theme="light"] .history-period label,
+.terminal-shell[data-theme="light"] .history-period label.selected {
+  color: #2f4054 !important;
+}
+
+.terminal-shell[data-theme="light"] .terminal-shell select,
+.terminal-shell[data-theme="light"] select,
+.terminal-shell[data-theme="light"] input:not([type="checkbox"]):not([type="radio"]),
+.terminal-shell[data-theme="light"] .table-search input {
+  background: #ffffff;
+  border-color: #d4dce6;
+  color: #26374a;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.terminal-shell[data-theme="light"] input::placeholder {
+  color: #5a6878;
+  opacity: 1;
+}
+
+.terminal-shell[data-theme="light"] .stocks-table thead,
+.terminal-shell[data-theme="light"] .history-table thead,
+.terminal-shell[data-theme="light"] .history-secondary-metrics,
+.terminal-shell[data-theme="light"] .history-expanded td,
+.terminal-shell[data-theme="light"] .history-search-results,
+.terminal-shell[data-theme="light"] .trade-candle-readout,
+.terminal-shell[data-theme="light"] .history-welcome-mark {
+  background: rgba(8, 12, 16, .28);
+}
+
+.terminal-shell[data-theme="light"] .heading-count,
+.terminal-shell[data-theme="light"] .new-tag,
+.terminal-shell[data-theme="light"] .setup-pill,
+.terminal-shell[data-theme="light"] .outcome-pill,
+.terminal-shell[data-theme="light"] .history-status,
+.terminal-shell[data-theme="light"] .stat-tag {
+  background: rgba(255, 255, 255, .12);
+  border-color: rgba(255, 255, 255, .2);
+  color: #f2f5f7;
+}
+
+.terminal-shell[data-theme="light"] .history-warning {
+  color: #f2f5f7;
+}
+
+.terminal-shell[data-theme="light"] .history-panel svg text,
+.terminal-shell[data-theme="light"] .stock-dialog svg text,
+.terminal-shell[data-theme="light"] .strategy-guide svg text {
+  fill: #f2f5f7;
+}

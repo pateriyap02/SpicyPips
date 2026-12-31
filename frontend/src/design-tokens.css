@@ -1,0 +1,358 @@
+:root{
+  --myalgo-primary-50:#f2e7fd;
+  --myalgo-primary-100:#e5cffc;
+  --myalgo-primary-200:#cca0f8;
+  --myalgo-primary-300:#b270f5;
+  --myalgo-primary-400:#9940f2;
+  --myalgo-primary-500:#7f11ee;
+  --myalgo-primary-600:#660dbf;
+  --myalgo-primary-700:#4c0a8f;
+  --myalgo-primary-800:#33075f;
+  --myalgo-primary-900:#190330;
+  --myalgo-primary-950:#120221;
+  --myalgo-outline-color:var(--myalgo-primary-200);
+  --myalgo-outline-strong:var(--myalgo-primary-400);
+  --myalgo-surface-outline:var(--myalgo-primary-300);
+  --myalgo-primary-gradient:linear-gradient(110deg,#7f11ee 0%,#a313f4 100%);
+  --myalgo-pnl-profit:#0E8B3C;
+  --myalgo-pnl-loss:#CB3473;
+  --myalgo-pnl-profit-text:#0E863A;
+  --myalgo-pnl-loss-text:var(--myalgo-pnl-loss);
+  --myalgo-pnl-profit-mark:var(--myalgo-pnl-profit-text);
+  --myalgo-pnl-loss-mark:var(--myalgo-pnl-loss-text);
+  --myalgo-pnl-profit-wash:#edf8f0;
+  --myalgo-pnl-loss-wash:#fff0f5;
+  --myalgo-signal-date-text:#344258;
+  --myalgo-signal-date-badge-text:#2b5ab1;
+  --myalgo-signal-date-badge-background:#eff4ff;
+  --myalgo-signal-date-badge-border:#dbe6fa;
+  --myalgo-card-radius:24px;
+  --myalgo-card-inner-radius:18px;
+}
+
+.terminal-shell[data-theme="dark"],.app-shell[data-theme="dark"]{
+  /* Lighten the supplied green and pink at the same HSL hue for dark-surface contrast. */
+  --myalgo-pnl-profit-text:#4FED89;
+  --myalgo-pnl-loss-text:#DC75A0;
+  --myalgo-pnl-profit-mark:var(--myalgo-pnl-profit-text);
+  --myalgo-pnl-loss-mark:var(--myalgo-pnl-loss-text);
+  --myalgo-pnl-profit-wash:#183523;
+  --myalgo-pnl-loss-wash:#3a1d2b;
+  --myalgo-signal-date-text:#d4dee8;
+  --myalgo-signal-date-badge-text:#d6e7ff;
+  --myalgo-signal-date-badge-background:#263c55;
+  --myalgo-signal-date-badge-border:#49617b;
+  --myalgo-outline-color:#725395;
+  --myalgo-outline-strong:#b270f5;
+  --myalgo-surface-outline:#805aa7;
+}
+
+/* Rounded cards follow the new sample layout across the terminal, reports and sign-in surfaces. */
+:is(.terminal-shell .terminal-stats article,.terminal-shell .stock-table-panel,.terminal-shell .criteria-panel,.terminal-shell .stock-dialog,.terminal-shell .strategy-help-popover,.history-workspace .history-panel,.history-workspace .history-metrics article,.history-workspace .historical-trade-chart,.history-workspace .history-welcome,.app-shell .login-card,.app-shell .connected-panel,.app-shell .unavailable-panel){border-radius:var(--myalgo-card-radius)}
+:is(.terminal-shell .criteria-grid article,.terminal-shell .strategy-guide-example,.history-workspace .history-metrics article,.history-workspace .history-summary-card){border-radius:var(--myalgo-card-inner-radius)}
+
+/* Native selects keep their browser menus and keyboard behavior while sharing the pill treatment. */
+:is(.terminal-shell,.history-workspace,.app-shell) select{
+  appearance:auto;
+  border-radius:999px;
+  border-color:var(--myalgo-outline-color);
+  background-color:#f6f0ff;
+  color:#33075f;
+  accent-color:#7f11ee;
+}
+:is(.terminal-shell,.history-workspace,.app-shell) select:focus-visible{
+  border-color:var(--myalgo-outline-strong);
+  outline:3px solid #e5cffc;
+  outline-offset:2px;
+}
+:is(.terminal-shell,.history-workspace,.app-shell) select option{background:#fff;color:#33075f}
+:is(.terminal-shell[data-theme="dark"],.app-shell[data-theme="dark"]) select{
+  border-color:var(--myalgo-outline-color);
+  background-color:#392b4b;
+  color:#f2e7fd;
+  accent-color:#b270f5;
+}
+:is(.terminal-shell[data-theme="dark"],.app-shell[data-theme="dark"]) select:focus-visible{outline-color:var(--myalgo-outline-strong)}
+:is(.terminal-shell[data-theme="dark"],.app-shell[data-theme="dark"]) select option{background:#241a32;color:#f2e7fd}
+
+/* Search fields share the same soft violet inset and preserve native search affordances. */
+:is(.terminal-shell,.history-workspace,.app-shell) input[type="search"],
+:is(.terminal-shell,.history-workspace,.app-shell) .table-search input,
+:is(.terminal-shell,.history-workspace,.app-shell) .screen-search input,
+:is(.terminal-shell,.history-workspace,.app-shell) .history-search-input input{
+  border:1px solid var(--myalgo-outline-color);
+  border-radius:999px;
+  background:#f8f4ff;
+  color:#33075f;
+  box-shadow:inset 0 1px 2px #4c0a8f0a;
+}
+:is(.terminal-shell,.history-workspace,.app-shell) input[type="search"]:focus-visible,
+:is(.terminal-shell,.history-workspace,.app-shell) .table-search input:focus-visible,
+:is(.terminal-shell,.history-workspace,.app-shell) .screen-search input:focus-visible,
+:is(.terminal-shell,.history-workspace,.app-shell) .history-search-input input:focus-visible{
+  border-color:var(--myalgo-outline-strong);
+  outline:3px solid #e5cffc;
+  outline-offset:2px;
+}
+:is(.terminal-shell,.history-workspace,.app-shell) input[type="search"]::placeholder,
+:is(.terminal-shell,.history-workspace,.app-shell) .table-search input::placeholder,
+:is(.terminal-shell,.history-workspace,.app-shell) .screen-search input::placeholder,
+:is(.terminal-shell,.history-workspace,.app-shell) .history-search-input input::placeholder{color:#8d71af}
+:is(.terminal-shell[data-theme="dark"],.app-shell[data-theme="dark"]) input[type="search"],
+:is(.terminal-shell[data-theme="dark"],.app-shell[data-theme="dark"]) .table-search input,
+:is(.terminal-shell[data-theme="dark"],.app-shell[data-theme="dark"]) .screen-search input,
+:is(.terminal-shell[data-theme="dark"],.app-shell[data-theme="dark"]) .history-search-input input{border-color:var(--myalgo-outline-color);background:#2b2238;color:#f2e7fd}
+:is(.terminal-shell[data-theme="dark"],.app-shell[data-theme="dark"]) input[type="search"]::placeholder,
+:is(.terminal-shell[data-theme="dark"],.app-shell[data-theme="dark"]) .table-search input::placeholder,
+:is(.terminal-shell[data-theme="dark"],.app-shell[data-theme="dark"]) .screen-search input::placeholder,
+:is(.terminal-shell[data-theme="dark"],.app-shell[data-theme="dark"]) .history-search-input input::placeholder{color:#b9a7ce}
+
+/* The supplied sample swatches are the single source for all gain/loss text and marks. */
+.positive,.stocks-table .positive,.trade-levels .positive,.history-metrics .positive,.history-chart-legend .positive{color:var(--myalgo-pnl-profit-text)}
+.negative,.stocks-table .negative,.trade-levels .negative,.history-metrics .negative,.history-chart-legend .negative{color:var(--myalgo-pnl-loss-text)}
+:is(.terminal-shell[data-theme="light"],.terminal-shell[data-theme="dark"],.app-shell[data-theme="light"],.app-shell[data-theme="dark"]) :is(.terminal-stats article,.stock-table-panel,.criteria-panel,.history-panel,.strategy-guide,.stock-dialog,.history-metrics article,.historical-trade-chart) :is(.positive,.outcome-pill.target_touched){color:var(--myalgo-pnl-profit-text)!important}
+:is(.terminal-shell[data-theme="light"],.terminal-shell[data-theme="dark"],.app-shell[data-theme="light"],.app-shell[data-theme="dark"]) :is(.terminal-stats article,.stock-table-panel,.criteria-panel,.history-panel,.strategy-guide,.stock-dialog,.history-metrics article,.historical-trade-chart) :is(.negative,.outcome-pill.stop_touched){color:var(--myalgo-pnl-loss-text)!important}
+.signal-date{color:var(--myalgo-signal-date-text)}
+:is(.terminal-shell[data-theme="light"],.terminal-shell[data-theme="dark"],.app-shell[data-theme="light"],.app-shell[data-theme="dark"]) :is(.stock-table-panel,.stock-dialog,.history-panel) .signal-date{color:var(--myalgo-signal-date-text)!important}
+.signal-date .new-tag{color:var(--myalgo-signal-date-badge-text);background:var(--myalgo-signal-date-badge-background);border:1px solid var(--myalgo-signal-date-badge-border)}
+:is(.terminal-shell[data-theme="light"],.terminal-shell[data-theme="dark"],.app-shell[data-theme="light"],.app-shell[data-theme="dark"]) :is(.stock-table-panel,.stock-dialog,.history-panel) .signal-date .new-tag{color:var(--myalgo-signal-date-badge-text)!important;background:var(--myalgo-signal-date-badge-background)!important;border-color:var(--myalgo-signal-date-badge-border)!important}
+.outcome-pill.target_touched{color:var(--myalgo-pnl-profit-text);background:var(--myalgo-pnl-profit-wash);border-color:color-mix(in srgb,var(--myalgo-pnl-profit) 26%,transparent)}
+.outcome-pill.stop_touched{color:var(--myalgo-pnl-loss-text);background:var(--myalgo-pnl-loss-wash);border-color:color-mix(in srgb,var(--myalgo-pnl-loss) 24%,transparent)}
+.strategy-guide-example dd.positive{color:var(--myalgo-pnl-profit-text)}
+.strategy-guide-example dd.negative{color:var(--myalgo-pnl-loss-text)}
+.terminal-shell[data-theme="dark"] .strategy-help-popover .strategy-guide-example dd.positive{color:var(--myalgo-pnl-profit-text)}
+.terminal-shell[data-theme="dark"] .strategy-help-popover .strategy-guide-example dd.negative{color:var(--myalgo-pnl-loss-text)}
+.market-ticker-change.positive{color:var(--myalgo-pnl-profit-text)}
+.market-ticker-change.negative{color:var(--myalgo-pnl-loss-text)}
+.trade-chart-levels .stop i{background:var(--myalgo-pnl-loss-mark)}
+.trade-chart-levels .target i{background:var(--myalgo-pnl-profit-mark)}
+.trade-chart-levels .exit.positive i{background:var(--myalgo-pnl-profit-mark)}
+.trade-chart-levels .exit.negative i{background:var(--myalgo-pnl-loss-mark)}
+.terminal-shell[data-theme="dark"] .outcome-pill.target_touched,.app-shell[data-theme="dark"] .outcome-pill.target_touched{background:var(--myalgo-pnl-profit-wash)}
+.terminal-shell[data-theme="dark"] .outcome-pill.stop_touched,.app-shell[data-theme="dark"] .outcome-pill.stop_touched{background:var(--myalgo-pnl-loss-wash)}
+
+/* Card copy follows the supplied cover-card pattern: overline, hero value, supporting line, then action. */
+.terminal-shell .terminal-stats article{
+  display:flex;flex-direction:column;min-height:190px;padding:20px 20px 14px;
+  border:1px solid var(--myalgo-outline-color);border-radius:var(--myalgo-card-radius);
+  background:linear-gradient(145deg,#fbf8ff 0%,var(--myalgo-primary-50) 100%);
+  color:var(--myalgo-primary-900);box-shadow:0 8px 18px #33075f0b
+}
+.terminal-shell .terminal-stats article>span{
+  min-height:24px;color:var(--myalgo-primary-700);font-size:10px;font-weight:750;
+  letter-spacing:1px;line-height:1.4;text-transform:uppercase;white-space:normal
+}
+.terminal-shell .terminal-stats article>span svg{color:var(--myalgo-primary-500)}
+.terminal-shell .terminal-stats article>strong{
+  margin-top:12px;color:var(--myalgo-primary-900);font-size:36px;font-weight:700;line-height:1.12;letter-spacing:-1.2px;font-variant-numeric:tabular-nums
+}
+.terminal-shell .terminal-stats strong small{color:#725d89;font-size:14px;font-weight:500}
+.terminal-shell .terminal-stats small.stat-tag{padding:4px 8px;border:1px solid var(--myalgo-primary-200);border-radius:999px;background:var(--myalgo-primary-100);color:var(--myalgo-primary-800);font-size:9px;letter-spacing:.7px}
+.terminal-shell .terminal-stats p{margin:9px 0 0;color:#625274;font-size:11px;line-height:1.6}
+.terminal-shell .terminal-stats .overview-expand-button{
+  display:inline-flex;align-self:flex-end;align-items:center;justify-content:center;gap:8px;
+  width:auto;min-height:34px;margin-top:auto;padding:0 14px;border:1px solid var(--myalgo-primary-500);
+  border-radius:999px;background:var(--myalgo-primary-500);color:#fff;
+  font-size:10px;font-weight:700;line-height:1;white-space:nowrap;
+  transition:background .15s,border-color .15s,box-shadow .15s,transform .15s
+}
+.terminal-shell .terminal-stats .overview-expand-button:hover:enabled{border-color:var(--myalgo-primary-600);background:var(--myalgo-primary-600);color:#fff}
+.terminal-shell .terminal-stats .overview-expand-button:active:enabled{border-color:var(--myalgo-primary-700);background:var(--myalgo-primary-700);transform:translateY(1px)}
+.terminal-shell .terminal-stats .overview-expand-button:focus-visible{outline:3px solid var(--myalgo-primary-300);outline-offset:3px;box-shadow:0 0 0 1px #fff}
+.terminal-shell .terminal-stats .overview-expand-button:disabled{border-color:var(--myalgo-primary-200);background:var(--myalgo-primary-100);color:var(--myalgo-primary-800);cursor:not-allowed}
+.terminal-shell .terminal-stats .overview-expand-button svg{color:currentColor;transition:transform .16s ease}
+.terminal-shell .criteria-grid article{
+  padding:20px;border:1px solid var(--myalgo-outline-color);border-radius:var(--myalgo-card-inner-radius);
+  background:linear-gradient(145deg,#fbf8ff 0%,var(--myalgo-primary-50) 100%)
+}
+.terminal-shell .criteria-grid h3{margin:0 0 18px;color:var(--myalgo-primary-800);font-size:18px;font-weight:700;letter-spacing:-.35px}
+.terminal-shell .criteria-grid dl{gap:0}
+.terminal-shell .criteria-grid dl div{gap:4px;padding:11px 0;border-top:1px solid #660dbf16}
+.terminal-shell .criteria-grid dt{color:var(--myalgo-primary-700);font-size:9px;font-weight:750;letter-spacing:.8px;text-transform:uppercase}
+.terminal-shell .criteria-grid dd{color:#302044;font-size:13px;font-weight:600;line-height:1.55}
+.terminal-shell .sidebar-account-actions button:hover,.terminal-shell .sidebar-theme-toggle[aria-pressed="true"]{border-color:var(--myalgo-outline-color)}
+
+.history-workspace .history-metrics article{
+  display:flex;flex-direction:column;min-height:166px;padding:19px 18px 16px;
+  border:1px solid var(--myalgo-outline-color);border-radius:var(--myalgo-card-inner-radius);
+  background:linear-gradient(145deg,#fcfaff 0%,var(--myalgo-primary-50) 100%)
+}
+.history-workspace .history-metrics article>span{color:var(--myalgo-primary-700);font-size:9px;font-weight:750;letter-spacing:.9px;line-height:1.5;text-transform:uppercase}
+.history-workspace .history-metrics strong{margin:11px 0 9px;color:var(--myalgo-primary-900);font-size:32px;font-weight:700;line-height:1.08;letter-spacing:-1px}
+.history-workspace .history-metrics p{margin-top:auto;color:#625274;font-size:11px;line-height:1.6}
+.history-workspace .history-panel-heading,.terminal-shell .panel-heading{
+  background:linear-gradient(100deg,#f8f3ff 0%,#fff 78%);border-bottom:1px solid var(--myalgo-outline-color)
+}
+/* Keep all three stock selectors in one even row with balanced group padding. */
+.terminal-shell .stock-table-panel>.panel-heading{padding-bottom:0}
+.terminal-shell .stock-table-panel.is-ranked-signals>.panel-heading{border-bottom:0}
+.terminal-shell .stock-table-panel>.table-filters{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;justify-content:stretch;
+  gap:12px;padding:16px 22px 17px
+}
+.terminal-shell .stock-table-panel>.table-filters>label{
+  display:grid;grid-template-rows:14px 38px;gap:6px;min-width:0;margin:0;
+  color:#625274;font-size:10px;font-weight:650;line-height:14px
+}
+.terminal-shell .stock-table-panel>.table-filters>label>span{
+  overflow:hidden;color:var(--myalgo-primary-700);font-size:9px;font-weight:750;letter-spacing:.8px;
+  line-height:14px;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap
+}
+.terminal-shell .stock-table-panel>.table-filters select{width:100%;min-width:0;height:38px;min-height:38px;padding:0 11px;font-size:12px}
+.terminal-shell[data-theme="dark"] .stock-table-panel>.table-filters>label{color:#b9a7ce}
+.terminal-shell[data-theme="dark"] .stock-table-panel>.table-filters>label>span{color:var(--myalgo-primary-200)}
+/* Keep the market data column header solid purple in both themes and in sticky lists. */
+.terminal-shell .stock-table-panel .stocks-table thead{background:var(--myalgo-primary-500);border-top:1px solid var(--myalgo-primary-600);border-bottom:1px solid var(--myalgo-primary-600)}
+.terminal-shell .stock-table-panel .stocks-table thead th{background:var(--myalgo-primary-500);color:#fff}
+.terminal-shell .stock-table-panel .stocks-table thead th button,.terminal-shell .stock-table-panel .stocks-table thead th svg{color:inherit}
+.history-workspace .history-panel-heading h2,.terminal-shell .panel-heading h2{color:var(--myalgo-primary-900);font-size:19px;font-weight:700;letter-spacing:-.45px}
+.history-workspace .history-panel-heading p,.terminal-shell .panel-heading p{color:#625274;font-size:12px;line-height:1.65}
+.history-workspace .history-form-heading{padding:17px 19px;margin:-25px -26px 24px;background:linear-gradient(100deg,#f8f3ff 0%,#fff 78%);border-bottom:1px solid var(--myalgo-outline-color)}
+.history-workspace .history-form-heading h2{color:var(--myalgo-primary-900);font-size:20px;font-weight:700;letter-spacing:-.45px}
+.history-workspace .history-form-heading p{color:#625274}
+.history-workspace .history-report-heading h2{font-size:30px;font-weight:700;letter-spacing:-.8px}
+.history-workspace .history-secondary-metrics>div{padding:12px 14px;border:1px solid var(--myalgo-outline-color);border-radius:12px;background:#fbf8ff}
+.history-workspace .history-secondary-metrics dt{color:var(--myalgo-primary-700);font-size:9px;font-weight:750;letter-spacing:.7px;text-transform:uppercase}
+.history-workspace .history-secondary-metrics dd{margin-top:7px;color:#302044;font-size:15px;font-weight:700}
+.terminal-shell .detail-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.terminal-shell .detail-facts>div{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;min-width:0;padding:12px;border:1px solid var(--myalgo-outline-color);border-radius:12px;background:#fbf8ff}
+.terminal-shell .detail-facts dt{color:var(--myalgo-primary-700);font-size:9px;font-weight:750;letter-spacing:.7px;text-transform:uppercase}
+.terminal-shell .detail-facts dd{color:#302044;font-size:13px;font-weight:650;line-height:1.55;text-align:left;overflow-wrap:anywhere}
+.history-workspace .history-counts{gap:9px;padding:0}
+.history-workspace .history-counts>span{display:inline-flex;align-items:baseline;gap:5px;padding:8px 11px;border:1px solid var(--myalgo-outline-color);border-radius:999px;background:#fbf8ff;color:#625274;font-size:10px;font-weight:600}
+.history-workspace .history-counts strong{color:var(--myalgo-primary-800);font-size:13px;font-weight:750}
+.history-workspace .history-welcome{
+  padding:36px 38px;text-align:left;border-color:var(--myalgo-outline-color);
+  background:linear-gradient(145deg,#fbf8ff 0%,var(--myalgo-primary-50) 100%);color:var(--myalgo-primary-900)
+}
+.history-workspace .history-welcome .history-welcome-mark{margin:0 0 18px;background:var(--myalgo-primary-100);border-color:var(--myalgo-primary-200);color:var(--myalgo-primary-700)}
+.history-workspace .history-welcome h2{justify-content:flex-start;color:var(--myalgo-primary-900);font-size:30px;font-weight:700;letter-spacing:-.8px}
+.history-workspace .history-welcome p{margin:12px 0 22px;color:#625274;font-size:14px;line-height:1.75}
+.history-workspace .history-welcome>div{justify-content:flex-start;gap:9px}
+.history-workspace .history-welcome>div span{padding:8px 11px;border:1px solid var(--myalgo-outline-color);border-radius:999px;background:#fff9;color:var(--myalgo-primary-800);font-size:10px;font-weight:650}
+.history-workspace .history-welcome>div span:before{color:var(--myalgo-primary-600)}
+
+.terminal-shell[data-theme="dark"] .terminal-stats article{border-color:var(--myalgo-outline-color);background:linear-gradient(145deg,#241a32 0%,#1c1427 100%);box-shadow:none}
+.terminal-shell[data-theme="dark"] .terminal-stats article>span,.terminal-shell[data-theme="dark"] .terminal-stats p{color:#b9a7ce}
+.terminal-shell[data-theme="dark"] .terminal-stats article>span svg,.terminal-shell[data-theme="dark"] .terminal-stats strong small{color:var(--myalgo-primary-200)}
+.terminal-shell[data-theme="dark"] .terminal-stats article>strong{color:#f2e7fd}
+.terminal-shell[data-theme="dark"] .terminal-stats small.stat-tag{border-color:var(--myalgo-outline-color);background:#33075f;color:#e5cffc}
+.terminal-shell[data-theme="dark"] .terminal-stats .overview-expand-button{border-color:var(--myalgo-primary-500);background:var(--myalgo-primary-500);color:#fff}
+.terminal-shell[data-theme="dark"] .terminal-stats .overview-expand-button:hover:enabled{border-color:var(--myalgo-primary-600);background:var(--myalgo-primary-600);color:#fff}
+.terminal-shell[data-theme="dark"] .terminal-stats .overview-expand-button:disabled{border-color:#725395;background:#392b4b;color:#e5cffc}
+.terminal-shell[data-theme="dark"] .terminal-stats .overview-expand-button:focus-visible{outline-color:var(--myalgo-primary-200);box-shadow:0 0 0 1px #1c1427}
+.terminal-shell[data-theme="dark"] .criteria-grid article{border-color:var(--myalgo-outline-color);background:linear-gradient(145deg,#241a32 0%,#1c1427 100%)}
+.terminal-shell[data-theme="dark"] .criteria-grid h3{color:var(--myalgo-primary-200)}
+.terminal-shell[data-theme="dark"] .criteria-grid dl div{border-top-color:#cca0f828}
+.terminal-shell[data-theme="dark"] .criteria-grid dt{color:var(--myalgo-primary-200)}
+.terminal-shell[data-theme="dark"] .criteria-grid dd{color:#e5cffc}
+.terminal-shell[data-theme="dark"] .sidebar-account-actions button:hover,.terminal-shell[data-theme="dark"] .sidebar-theme-toggle[aria-pressed="true"]{border-color:var(--myalgo-outline-color)}
+.terminal-shell[data-theme="dark"] .history-workspace .history-metrics article{border-color:var(--myalgo-outline-color);background:linear-gradient(145deg,#241a32 0%,#1c1427 100%)}
+.terminal-shell[data-theme="dark"] .history-workspace .history-metrics article>span,.terminal-shell[data-theme="dark"] .history-workspace .history-secondary-metrics dt{color:var(--myalgo-primary-200)}
+.terminal-shell[data-theme="dark"] .history-workspace .history-metrics strong{color:#f2e7fd}
+.terminal-shell[data-theme="dark"] .history-workspace .history-metrics p{color:#b9a7ce}
+.terminal-shell[data-theme="dark"] .history-workspace .history-panel-heading,.terminal-shell[data-theme="dark"] .panel-heading,.terminal-shell[data-theme="dark"] .history-workspace .history-form-heading{background:linear-gradient(100deg,#241a32 0%,#182331 78%);border-bottom-color:var(--myalgo-outline-color)}
+.terminal-shell[data-theme="dark"] .history-workspace .history-panel-heading h2,.terminal-shell[data-theme="dark"] .panel-heading h2,.terminal-shell[data-theme="dark"] .history-workspace .history-form-heading h2{color:#f2e7fd}
+.terminal-shell[data-theme="dark"] .history-workspace .history-panel-heading p,.terminal-shell[data-theme="dark"] .panel-heading p,.terminal-shell[data-theme="dark"] .history-workspace .history-form-heading p{color:#b9a7ce}
+.terminal-shell[data-theme="dark"] .history-workspace .history-secondary-metrics>div{border-color:var(--myalgo-outline-color);background:#241a32}
+.terminal-shell[data-theme="dark"] .history-workspace .history-secondary-metrics dd{color:#e5cffc}
+.terminal-shell[data-theme="dark"] .detail-facts>div{border-color:var(--myalgo-outline-color);background:#241a32}
+.terminal-shell[data-theme="dark"] .detail-facts dt{color:var(--myalgo-primary-200)}
+.terminal-shell[data-theme="dark"] .detail-facts dd{color:#e5cffc}
+.terminal-shell[data-theme="dark"] .history-workspace .history-counts>span{border-color:var(--myalgo-outline-color);background:#241a32;color:#b9a7ce}
+.terminal-shell[data-theme="dark"] .history-workspace .history-counts strong{color:#e5cffc}
+.terminal-shell[data-theme="dark"] .history-workspace .history-welcome{border-color:var(--myalgo-outline-color);background:linear-gradient(145deg,#241a32 0%,#1c1427 100%);color:#f2e7fd}
+.terminal-shell[data-theme="dark"] .history-workspace .history-welcome h2{color:#f2e7fd}
+.terminal-shell[data-theme="dark"] .history-workspace .history-welcome p{color:#b9a7ce}
+.terminal-shell[data-theme="dark"] .history-workspace .history-welcome .history-welcome-mark{border-color:var(--myalgo-outline-color);background:#33075f;color:#e5cffc}
+.terminal-shell[data-theme="dark"] .history-workspace .history-welcome>div span{border-color:var(--myalgo-outline-color);background:#33075f;color:#e5cffc}
+
+@media(max-width:720px){
+  .terminal-shell .terminal-stats article{min-height:176px;padding:16px 14px 12px}
+  .terminal-shell .terminal-stats article>strong{font-size:31px}
+  .terminal-shell .criteria-grid h3{font-size:16px}
+  .history-workspace .history-metrics article{min-height:150px;padding:16px 14px}
+  .history-workspace .history-metrics strong{font-size:28px}
+  .history-workspace .history-panel-heading h2{font-size:17px}
+  .history-workspace .history-welcome{padding:28px 22px}
+  .history-workspace .history-welcome h2{font-size:24px}
+}
+@media(max-width:900px){.history-workspace .history-form-heading{margin:-22px -20px 22px;padding:15px 16px}}
+@media(max-width:560px){.history-workspace .history-form-heading{margin:-20px -17px 20px;padding:14px 15px}}
+@media(max-width:520px){.terminal-shell .detail-facts{grid-template-columns:1fr}}
+@media(max-width:900px){.terminal-shell .stock-table-panel>.table-filters{padding-right:17px;padding-left:17px}}
+@media(max-width:620px){.terminal-shell .stock-table-panel>.table-filters{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px 14px 13px}.terminal-shell .stock-table-panel>.panel-heading{padding-bottom:0}}
+
+/* The latest trading-day shortlist is a solid purple subheader in both themes. */
+.terminal-shell[data-theme] .history-workspace .prescanned-trades>.prescanned-header{
+  background:var(--myalgo-primary-500);
+  border-top:1px solid var(--myalgo-primary-600);
+  border-bottom:1px solid var(--myalgo-primary-600);
+  padding:18px 24px;
+  gap:14px 24px;
+}
+/* Override the shared glass theme's important off-white descendant colors. */
+.terminal-shell[data-theme] .history-workspace .prescanned-trades>.prescanned-header,
+.terminal-shell[data-theme] .history-workspace .prescanned-trades>.prescanned-header *{
+  color:#fff !important;
+  opacity:1;
+}
+.terminal-shell[data-theme] .history-workspace .prescanned-header>div{min-width:0}
+.terminal-shell[data-theme] .history-workspace .prescanned-header h3{
+  display:flex;align-items:center;flex-wrap:wrap;gap:9px;
+  font-size:17px;font-weight:700;letter-spacing:-.3px;line-height:1.4;margin:6px 0 0;
+}
+.terminal-shell[data-theme] .history-workspace .prescanned-header .history-caption{
+  white-space:normal;line-height:1.65;overflow-wrap:anywhere;
+}
+.terminal-shell[data-theme] .history-workspace .prescanned-header .heading-count{
+  background:transparent;border:1px solid #ffffff80;
+}
+@media(max-width:560px){
+  .terminal-shell[data-theme] .history-workspace .prescanned-trades>.prescanned-header{padding:16px 18px;gap:10px}
+}
+
+/* Compact high-probability lists retain complete trade details and action labels. */
+.terminal-shell .history-workspace .high-probability-table th{padding:10px 11px;font-size:10px;letter-spacing:.2px}
+.terminal-shell .history-workspace .high-probability-table td{padding:11px;font-size:12px}
+.terminal-shell .history-workspace .high-probability-table td strong{font-size:12px}
+.terminal-shell .history-workspace .high-probability-table small{font-size:10px;margin-top:3px}
+.terminal-shell .history-workspace .high-probability-table td:first-child{min-width:125px;max-width:190px;white-space:normal;overflow-wrap:anywhere}
+.terminal-shell .history-workspace .high-probability-table td:nth-child(2) small{max-width:125px;white-space:normal}
+.terminal-shell .history-workspace .high-probability-table .history-status{font-size:10px;line-height:16px;padding:2px 6px}
+.terminal-shell .history-workspace .high-probability-table .high-probability-log-button{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:28px;padding:4px 8px;font-size:11px;line-height:18px;white-space:nowrap;
+  border:1px solid var(--myalgo-outline-color);border-radius:999px;
+}
+.terminal-shell .history-workspace .high-probability-table th:last-child,
+.terminal-shell .history-workspace .high-probability-table td:last-child{width:1%;white-space:nowrap}
+
+/* Separate stock logs from the two analysis/selection controls above. */
+.terminal-shell[data-theme] .history-workspace .history-logs-workspace{margin-top:26px}
+.terminal-shell[data-theme] .history-workspace .history-trade-logs-header{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;
+  padding:17px 22px;background:var(--myalgo-primary-700);border:1px solid var(--myalgo-primary-800);border-radius:12px;
+}
+.terminal-shell[data-theme] .history-workspace .history-trade-logs-header,
+.terminal-shell[data-theme] .history-workspace .history-trade-logs-header *{color:#fff !important;opacity:1}
+.terminal-shell[data-theme] .history-workspace .history-trade-logs-header h2{
+  margin:0;font-size:18px;line-height:1.4;font-weight:700;letter-spacing:-.3px;
+}
+.terminal-shell[data-theme] .history-workspace .history-trade-logs-header>span{font-size:12px;line-height:1.6}
+@media(max-width:560px){
+  .terminal-shell[data-theme] .history-workspace .history-trade-logs-header{padding:15px 17px}
+}
+
+/* Keep the automatic fetch action beside its selector and wrap on small screens. */
+.terminal-shell .history-workspace .high-probability-mode-row{display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px;margin:16px 24px}
+.terminal-shell .history-workspace .high-probability-mode-row>label{flex:1 1 230px;max-width:400px;min-width:0;margin:0;font-size:13px;font-weight:600}
+.terminal-shell .history-workspace .high-probability-mode-row>button{flex:0 0 auto;min-height:42px}
+
+.terminal-shell .history-workspace .high-probability-mode-row select{box-sizing:border-box;display:block;width:100%;max-width:100%;min-width:0;min-height:42px;border:1px solid var(--myalgo-outline-color);font:inherit;padding:10px 14px;text-overflow:ellipsis}
+@media(max-width:600px){
+  .terminal-shell .history-workspace .high-probability-mode-row{gap:8px;margin:14px 24px}
+  .terminal-shell .history-workspace .high-probability-mode-row>label{flex:1 1 180px;max-width:none}
+}
+
+/* Stop/target price colors remain readable above the shared surface styles. */

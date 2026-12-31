@@ -1,0 +1,85 @@
+.stocks-table .potential-left {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.trade-levels {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.trade-levels > div {
+  min-width: 0;
+  padding: 0 8px;
+}
+
+.trade-levels > div span,
+.trade-levels > div strong {
+  max-width: 100%;
+  text-align: center;
+}
+
+.trade-levels > div strong {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  .trade-levels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 0;
+    padding: 14px 6px;
+  }
+
+  .trade-levels > div,
+  .trade-levels > div:last-child {
+    padding: 5px 6px;
+    border: 0;
+  }
+
+  .trade-levels strong { font-size: 14px; }
+
+  .detail-facts > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .detail-facts dd {
+    max-width: 100%;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 900px) {
+  .terminal-sidebar nav button { min-height: 40px; }
+  .sidebar-account-actions button { min-height: 40px; }
+  .terminal-stats .overview-expand-button { min-height: 40px; }
+  .watch-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    min-height: 36px;
+  }
+  .terminal-notice-dismiss {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 720px) {
+  .terminal-sidebar {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (max-width: 720px) {
+  .terminal-actions .t-button { min-height: 40px; }
+}
+
+@media (max-width: 520px) {
+  .stock-dialog .t-icon-button { width: 40px; height: 40px; }
+}

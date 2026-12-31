@@ -1,0 +1,123 @@
+/* Shared resting outlines for cards and information surfaces. */
+:is(.terminal-shell, .history-workspace, .app-shell) :is(
+  .terminal-stats article,
+  .stock-table-panel,
+  .criteria-panel,
+  .criteria-grid article,
+  .strategy-guide,
+  .strategy-guide-example,
+  .strategy-help-popover,
+  .detail-chart,
+  .stock-dialog,
+  .trade-levels,
+  .detail-facts > div,
+  .history-panel,
+  .history-metrics article,
+  .history-secondary-metrics > div,
+  .historical-trade-chart,
+  .history-welcome,
+  .history-search-results,
+  .history-counts > span,
+  .heading-count,
+  .stat-tag,
+  .sidebar-universe,
+  .sidebar-account-profile,
+  .login-card,
+  .intro,
+  .connected-panel,
+  .unavailable-panel,
+  .session-detail,
+  .automatic-login-note,
+  .callback-setup code
+) {
+  border-color: var(--myalgo-surface-outline);
+}
+
+/* Keep the same shared outline in dark mode where older page rules used blue gray. */
+:is(.terminal-shell[data-theme="dark"], .app-shell[data-theme="dark"]) :is(
+  .terminal-stats article,
+  .stock-table-panel,
+  .criteria-panel,
+  .criteria-grid article,
+  .strategy-guide,
+  .strategy-guide-example,
+  .strategy-help-popover,
+  .detail-chart,
+  .stock-dialog,
+  .trade-levels,
+  .detail-facts > div,
+  .history-workspace .history-panel,
+  .history-workspace .history-metrics article,
+  .history-workspace .history-secondary-metrics > div,
+  .history-workspace .historical-trade-chart,
+  .history-workspace .history-welcome,
+  .history-workspace .history-search-results,
+  .history-workspace .history-counts > span,
+  .heading-count,
+  .stat-tag,
+  .sidebar-universe,
+  .sidebar-account-profile,
+  .login-card,
+  .intro,
+  .connected-panel,
+  .unavailable-panel,
+  .session-detail,
+  .automatic-login-note,
+  .callback-setup code
+) {
+  border-color: var(--myalgo-surface-outline);
+}
+
+/* Native dropdowns and grouped menu controls use the shared outline in both themes. */
+:is(.terminal-shell, .history-workspace, .app-shell) :is(
+  select,
+  .history-form select,
+  .history-saved select,
+  .history-filter select,
+  .history-stock-label select,
+  .field-group select,
+  .history-period > div,
+  .history-tabs,
+  .history-theme-toggle,
+  .stock-search input
+) {
+  border-color: var(--myalgo-surface-outline);
+}
+
+:is(.terminal-shell[data-theme="dark"], .app-shell[data-theme="dark"]) :is(
+  select,
+  .history-workspace .history-form select,
+  .history-workspace .history-saved select,
+  .history-workspace .history-filter select,
+  .history-workspace .history-stock-label select,
+  .field-group select,
+  .history-period > div,
+  .history-tabs,
+  .history-theme-toggle,
+  .stock-search input
+) {
+  border-color: var(--myalgo-surface-outline);
+}
+
+:is(.terminal-shell, .history-workspace, .app-shell) :is(
+  select:focus-visible,
+  .history-form select:focus-visible,
+  .history-saved select:focus-visible,
+  .history-filter select:focus-visible,
+  .field-group select:focus-visible,
+  .stock-search input:focus-visible
+) {
+  border-color: var(--myalgo-outline-strong);
+  outline: 3px solid color-mix(in srgb, var(--myalgo-outline-strong) 32%, transparent);
+  outline-offset: 2px;
+}
+
+:is(.terminal-shell[data-theme="dark"], .app-shell[data-theme="dark"]) :is(
+  .history-workspace .history-form select:focus-visible,
+  .history-workspace .history-saved select:focus-visible,
+  .history-workspace .history-filter select:focus-visible,
+  .field-group select:focus-visible
+) {
+  border-color: var(--myalgo-outline-strong);
+  outline-color: color-mix(in srgb, var(--myalgo-outline-strong) 42%, transparent);
+}

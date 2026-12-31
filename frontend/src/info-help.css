@@ -1,0 +1,31 @@
+.info-help{display:inline-flex;vertical-align:middle;flex:0 0 auto;align-items:center;line-height:1;margin-left:4px}
+.info-help .info-help-trigger{position:relative;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;min-width:16px;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;box-shadow:none;vertical-align:middle;opacity:.8}
+.info-help-trigger::after{content:'';position:absolute;inset:-4px;border-radius:50%}
+.info-help .info-help-trigger:hover,.info-help .info-help-trigger[aria-expanded="true"]{opacity:1;background:#7f11ee16}
+.info-help .info-help-trigger:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.info-help .info-help-trigger svg{display:block;pointer-events:none;width:13px;height:13px}
+.info-heading-row,.info-metric-label{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;max-width:100%}
+.info-heading-row>h2,.info-heading-row>h3,.info-metric-label>span{min-width:0}
+.info-card,.history-metrics article,.terminal-stats article,.criteria-grid article,.detail-facts>div,.trade-levels>div,.history-secondary-metrics>div,.history-panel,.stock-table-panel,.criteria-panel,.history-trade-logs-header{position:relative}
+.info-card-corner{position:absolute;top:6px;right:6px;z-index:1}.info-card>details>summary{padding-right:20px}
+.history-metrics article .info-help,.terminal-stats article .info-help,.criteria-grid article>.info-heading-row>.info-help,.detail-facts>div .info-help,.trade-levels>div .info-help,.history-secondary-metrics>div .info-help,.history-panel>.history-panel-heading .info-heading-row>.info-help,.history-panel>.history-panel-heading>.info-help,.history-panel>.history-form-heading .info-help,.stock-table-panel>.panel-heading>.info-help,.criteria-panel>.panel-heading>.info-help,.history-trade-logs-header .info-help{position:absolute;top:6px;right:6px;margin:0}
+.history-table th,.stocks-table th{position:relative}
+.history-table th .info-help,.stocks-table th .info-help{position:absolute;top:2px;right:1px;margin:0}
+.history-table th .info-help-trigger,.stocks-table th .info-help-trigger{width:12px;height:12px;min-width:12px}
+.history-table th .info-help-trigger svg,.stocks-table th .info-help-trigger svg{width:11px;height:11px}
+.info-help-layer{position:fixed;inset:0;z-index:10000;pointer-events:none}
+.info-help-popover{position:fixed;pointer-events:auto;width:max-content;max-width:min(290px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border:1px solid #cca0f8;border-radius:9px;background:#fff;color:#241630;box-shadow:0 6px 24px #1403292b;padding:11px 12px;box-sizing:border-box;font-family:inherit;text-align:left;white-space:normal;outline:none}
+.info-help-popover-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.info-help-popover h2{margin:0;font-size:12px;line-height:1.5;font-weight:700;color:inherit;letter-spacing:0}
+.info-help-popover .info-help-close{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 18px;width:18px;height:18px;padding:0;color:inherit;background:transparent;border:0;border-radius:50%;cursor:pointer;box-shadow:none}
+.info-help-close::after{content:'';position:absolute;inset:-3px}.info-help-close:focus-visible{outline:2px solid #7f11ee;outline-offset:2px}
+.info-help-content{font-size:12px;line-height:1.65;color:inherit;margin-top:6px;overflow-wrap:anywhere}
+.info-help-content p{margin:0 0 8px}.info-help-content p:last-child{margin-bottom:0}.info-help-content ul{margin:0;padding-left:17px}.info-help-content li+li{margin-top:6px}
+.info-help-layer[data-theme="dark"] .info-help-popover{background:#21172c;border-color:#805aa7;color:#f8f3ff}
+.info-field,.history-strategy-switches,.prescanned-header{position:relative;min-width:0}
+.info-field>.info-help,.history-strategy-switches>.info-help,.prescanned-header>.info-help{position:absolute;top:2px;right:2px;margin:0}
+.info-field label>span{padding-right:16px}
+.prescanned-header>.info-help{top:6px;right:6px}
+.stock-dialog,.detail-chart,.trade-chart-heading{position:relative}
+.stock-dialog>.detail-header>.info-help,.detail-chart>.section-caption>.info-help,.trade-chart-heading>.info-help,.trade-chart-heading>div>.info-heading-row>.info-help{position:absolute;top:6px;right:6px;margin:0}
+.history-report-heading{position:relative}.history-report-heading>.info-help{position:absolute;top:6px;right:6px;margin:0}

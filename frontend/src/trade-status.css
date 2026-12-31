@@ -1,0 +1,4 @@
+.trade-exit-badge{display:inline-flex;align-items:center;justify-content:center;min-width:28px;border:0;border-radius:4px;padding:3px 7px;font-size:10px;font-weight:700;line-height:16px;letter-spacing:.3px;color:#fff!important;white-space:nowrap}
+.trade-exit-badge.sl{background:#c62828!important}
+.trade-exit-badge.tp{background:#16803c!important}
+:is(.terminal-shell[data-theme],.app-shell[data-theme]) :is(.history-panel,.stock-table-panel,.stock-dialog) .trade-exit-badge{color:#fff!important}

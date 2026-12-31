@@ -1,0 +1,82 @@
+.stock-search {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 1 40px;
+  width: 40px;
+  max-width: 100%;
+  height: 40px;
+  transition: width 220ms ease, flex-basis 220ms ease;
+}
+
+.stock-search.is-expanded {
+  flex-basis: 252px;
+  width: 252px;
+}
+
+.stock-search input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  padding: 0 48px 0 14px;
+  border: 1px solid var(--myalgo-surface-outline);
+  border-radius: 999px;
+  outline: none;
+  background: #fff;
+  color: #302044;
+  font-size: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.stock-search.is-expanded input {
+  opacity: 1;
+  visibility: visible;
+}
+
+.stock-search input::placeholder { color: #6c5b7a; }
+.stock-search input:focus-visible { border-color: #7f11ee; box-shadow: 0 0 0 3px #e5cffc; }
+
+.stock-search-trigger {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #7f11ee;
+  border-radius: 999px;
+  background: #7f11ee;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.stock-search-trigger:hover { border-color: #660dbf; background: #660dbf; }
+.stock-search-trigger:focus-visible { outline: 3px solid #cca0f8; outline-offset: 2px; }
+
+.terminal-shell[data-theme="dark"] .stock-search input {
+  border-color: var(--myalgo-surface-outline);
+  background: #211a2b;
+  color: #f2e7fd;
+}
+
+.terminal-shell[data-theme="dark"] .stock-search input::placeholder { color: #c5b9d3; }
+.terminal-shell[data-theme="dark"] .stock-search input:focus-visible { border-color: #b270f5; box-shadow: 0 0 0 3px #4c0a8f; }
+.terminal-shell[data-theme="dark"] .stock-search-trigger { border-color: #9940f2; background: #7f11ee; }
+.terminal-shell[data-theme="dark"] .stock-search-trigger:hover { border-color: #b270f5; background: #660dbf; }
+.terminal-shell[data-theme="dark"] .stock-search-trigger:focus-visible { outline-color: #b270f5; }
+
+@media (max-width: 900px) {
+  .stock-search { margin-left: auto; }
+  .stock-search.is-expanded { flex-basis: min(252px, 100%); width: min(252px, 100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stock-search,
+  .stock-search input,
+  .stock-search-trigger { transition: none; }
+}
