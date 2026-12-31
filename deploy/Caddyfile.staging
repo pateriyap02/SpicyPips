@@ -1,0 +1,36 @@
+{$MYALGO_HOST} {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	}
+
+	@kite_callback path /api/auth/callback
+	@api path /api/*
+	@website not path /api/*
+	header @website Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://googleusercontent.com https://*.googleusercontent.com; connect-src 'self' https: wss:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+
+	# Kite sends the browser directly back to this state- and cookie-bound route.
+	# All site pages and other API routes remain behind the staging password.
+	route {
+		handle @kite_callback {
+			reverse_proxy api:8000
+		}
+
+		handle {
+			basic_auth {
+				{$MYALGO_STAGE_USER} {env.MYALGO_STAGE_PASSWORD_HASH}
+			}
+
+			handle @api {
+				reverse_proxy api:8000
+			}
+
+			handle {
+				reverse_proxy web:80
+			}
+		}
+	}
+}

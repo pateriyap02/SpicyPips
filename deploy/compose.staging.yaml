@@ -1,0 +1,84 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: api
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    env_file:
+      - ./app.env
+    expose:
+      - "8000"
+    volumes:
+      - myalgo_cache:/app/data_cache
+      - myalgo_results:/app/results
+      - myalgo_runtime:/var/lib/myalgo
+    secrets:
+      - kite_owner_credentials
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: web
+    restart: unless-stopped
+    expose:
+      - "80"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_started
+    env_file:
+      - ./staging.env
+    entrypoint:
+      - /bin/sh
+      - -ec
+    command:
+      - export MYALGO_STAGE_PASSWORD_HASH="$$(cat /run/secrets/stage_password_hash)"; exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile.staging:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    secrets:
+      - stage_password_hash
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  myalgo_cache:
+  myalgo_results:
+  myalgo_runtime:
+  caddy_data:
+  caddy_config:
+
+secrets:
+  kite_owner_credentials:
+    file: ./kite_owner_credentials
+  stage_password_hash:
+    file: ./stage_password_hash

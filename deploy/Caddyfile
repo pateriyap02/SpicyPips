@@ -1,0 +1,23 @@
+# Set MYALGO_HOST to your real domain. Caddy obtains HTTPS certificates.
+{$MYALGO_HOST} {
+  encode zstd gzip
+  header {
+    X-Content-Type-Options nosniff
+    Referrer-Policy no-referrer
+    X-Frame-Options DENY
+    Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security "max-age=31536000"
+  }
+  @pages path / /admin /terminal /about
+  @website not path /api/*
+  header @website Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://googleusercontent.com https://*.googleusercontent.com; connect-src 'self' https: wss:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+  handle /api/* {
+    reverse_proxy 127.0.0.1:8000
+  }
+  handle {
+    # Point MYALGO_DIST at the absolute frontend/dist path, never the repo root.
+    root * {$MYALGO_DIST}
+    rewrite @pages /index.html
+    file_server
+  }
+}

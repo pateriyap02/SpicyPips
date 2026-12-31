@@ -1,0 +1,31 @@
+[Unit]
+Description=Spicy Pips Oracle API
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=spicypips
+Group=spicypips
+WorkingDirectory=/srv/spicy-pips/app
+EnvironmentFile=/etc/spicypips/api.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/srv/spicy-pips/app/.venv/bin/python -m deploy.oracle_start
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=45
+KillMode=control-group
+UMask=0077
+StateDirectory=spicypips
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/spicypips
+
+[Install]
+WantedBy=multi-user.target

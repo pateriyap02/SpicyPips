@@ -1,0 +1,14 @@
+# Replace the example hostname only after the backend DNS record is configured.
+# Install as /etc/caddy/Caddyfile; never point a file server at the source tree.
+api.example.com {
+  encode zstd gzip
+  handle /api/* {
+    reverse_proxy 127.0.0.1:8000 {
+      # The local API accepts loopback; browser Origin checks stay unchanged.
+      header_up Host 127.0.0.1:8000
+    }
+  }
+  handle {
+    respond 404
+  }
+}
