@@ -1,0 +1,63 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+kite_session.json
+data_cache/
+credentials.*
+results/
+node_modules/
+frontend/dist/
+.pytest_cache/
+.uv-cache/
+.python/
+*.egg-info/
+.env.*
+!.env.example
+.kite_login_flows/
+
+.myalgo_admin/
+
+.myalgo_users/
+.myalgo_demo/
+
+.ui_backups/
+
+# Host-specific staging settings and credentials.
+/deploy/app.env
+/deploy/local.env
+/deploy/staging.env
+/deploy/kite_owner_credentials
+/deploy/stage_password_hash
+/deploy/*.tar.gz
+/myalgo-*.tar.gz
+**/migration-backups/
+
+# Private Mac hosting tools, tunnel identity, and logs.
+/.hosting/
+/deploy/mac.env
+
+# Local deployment identities, database sidecars, backups and original media.
+.vercel/
+.render/
+.codex/
+.agents/
+.DS_Store
+*.env
+*.sqlite3*
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.zip
+*.tar
+*.tar.gz
+/*.rtf
+/*.jpg
+/*.png
+/About us/
+/Sample Charts/
+/UI Asset referance/
+/Spicy Pips Logo-png/
+
+.angelone_credentials.json

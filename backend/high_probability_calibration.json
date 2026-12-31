@@ -1,0 +1,68 @@
+{
+  "status": "failed_validation",
+  "active_profile": "original",
+  "training_from": "2024-11-18",
+  "validation_from": "2026-05-18",
+  "through": "2026-11-13",
+  "candidates_tested": 40320,
+  "stocks_with_saved_history": 500,
+  "training": {
+    "entered_trades": 351,
+    "closed_trades": 319,
+    "open_at_cutoff": 32,
+    "trades_per_week": 4.5,
+    "minimum_week": 0,
+    "weeks_at_least_four_pct": 64.1025641025641,
+    "zero_trade_weeks": 1,
+    "profit_factor_r": 1.0359649391679766,
+    "profit_factor_cash": 0.7953113888292369,
+    "expectancy_net_r": 0.01992783338438245,
+    "win_rate_pct": 48.275862068965516,
+    "net_r": 6.3569788496180015,
+    "weeks": 78
+  },
+  "validation": {
+    "entered_trades": 113,
+    "closed_trades": 92,
+    "open_at_cutoff": 21,
+    "trades_per_week": 4.346153846153846,
+    "minimum_week": 1,
+    "weeks_at_least_four_pct": 61.53846153846154,
+    "zero_trade_weeks": 0,
+    "profit_factor_r": 0.6012880386321728,
+    "profit_factor_cash": 1.0125757260712611,
+    "expectancy_net_r": -0.2681741367276215,
+    "win_rate_pct": 35.869565217391305,
+    "net_r": -24.672020578941183,
+    "weeks": 26
+  },
+  "settings": {
+    "days": 7,
+    "years": 3,
+    "win_rate_above": 20.0,
+    "profit_factor_above": 0.0,
+    "reward_risk": 1.0,
+    "min_closed_trades": 5,
+    "quantity": 1,
+    "fee_bps": 10.0,
+    "slippage_bps": 5.0,
+    "position_mode": "independent_signals",
+    "same_bar_policy": "stop_first",
+    "strategy": {
+      "volume_multiple": 1.5,
+      "body_multiple": 1.2,
+      "breakeven_at_half_target": false,
+      "target_shift_after_first_target": false
+    },
+    "profile": "balanced"
+  },
+  "message": "No validated replacement met both profitability and weekly frequency goals. Original defaults remain active. Balanced is a separate experimental candidate.",
+  "limitations": [
+    "Current Nifty 500 membership; survivorship and selection bias.",
+    "Trade statistics, not portfolio returns; positions overlap and capital is unconstrained.",
+    "Fees/slippage are estimates, not a complete broker tax schedule.",
+    "No future weekly frequency or profitability guarantee.",
+    "Signals and settings are frozen before holdout results are scored.",
+    "Exploratory comparisons used this historical dataset; the later-period check is research evidence, not proof from future live trading."
+  ]
+}

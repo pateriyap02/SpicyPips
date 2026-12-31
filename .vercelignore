@@ -1,0 +1,51 @@
+# Vercel builds only the static frontend; private runtime data stays on Render.
+.git/
+.vercel/
+.venv/
+**/__pycache__/
+*.py[cod]
+.env
+.env.*
+**/*.env
+credentials.*
+kite_session.json
+.kite_login_flows/
+.myalgo_admin/
+.myalgo_users/
+.myalgo_demo/
+**/*.sqlite3*
+**/*.db
+**/*.db-journal
+**/*.db-wal
+**/*.db-shm
+**/migration-backups/
+data_cache/
+results/
+.hosting/
+.codex/
+.agents/
+.ui_backups/
+.DS_Store
+*.tar
+*.tar.gz
+*.zip
+deploy/kite_owner_credentials
+deploy/stage_password_hash
+frontend/node_modules/
+frontend/dist/
+.pytest_cache/
+.uv-cache/
+.python/
+
+# Keep shared public JSON build inputs; Python services run on Render.
+backend/*.py
+backend/requirements.txt
+breakout_algo.py
+trade_management.py
+research/
+Sample Charts/
+About us/
+UI Asset referance/
+Spicy Pips Logo-png/
+/*.jpg
+/*.rtf

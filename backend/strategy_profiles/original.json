@@ -1,0 +1,20 @@
+{
+  "id": "original",
+  "label": "Original strategy",
+  "status": "original",
+  "settings": {
+    "days": 7,
+    "years": 2,
+    "win_rate_above": 30,
+    "profit_factor_above": 50,
+    "reward_risk": 2,
+    "min_closed_trades": 1,
+    "quantity": 1,
+    "fee_bps": 0,
+    "slippage_bps": 0,
+    "position_mode": "independent_signals",
+    "same_bar_policy": "stop_first",
+    "strategy": {},
+    "profile": "original"
+  }
+}

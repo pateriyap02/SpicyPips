@@ -1,0 +1,49 @@
+.git
+.venv
+**/__pycache__/
+*.py[cod]
+.env
+.env.*
+credentials.*
+kite_session.json
+data_cache/
+results/
+.myalgo_admin/
+.myalgo_users/
+.kite_login_flows/
+**/migration-backups/
+*.sqlite3
+*.db
+*.tar
+*.tar.gz
+*.zip
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+deploy/app.env
+deploy/local.env
+deploy/staging.env
+deploy/kite_owner_credentials
+deploy/stage_password_hash
+Sample Charts/
+UI Asset referance/
+*.jpg
+*.rtf
+
+# Exclude private hosting configuration and SQLite sidecars from remote builders.
+**/.env
+**/*.env
+deploy/mac.env
+.myalgo_demo/
+**/*.sqlite3*
+**/*.db-journal
+**/*.db-wal
+**/*.db-shm
+
+# Local tunnels, assistant files and original design media are not build inputs.
+.hosting/
+.codex/
+.agents/
+.ui_backups/
+About us/
+.DS_Store
